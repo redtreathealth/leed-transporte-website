@@ -1,0 +1,129 @@
+/* ============================================================
+   Leed-Transporte GmbH — gemeinsames Design-System
+   (von index.html abgeleitet; wird von Unterseiten genutzt)
+   ============================================================ */
+:root{
+  --ink:#141414; --ink-soft:#2b2b2b;
+  --paper:#ffffff; --mist:#f6f6f5; --mist-2:#eeeeec;
+  --line:#e4e4e1; --line-strong:#d4d4d0;
+  --grey:#6c6c6c; --grey-2:#9a9a97;
+  --gold:#c2a059; --gold-soft:#e7cd93;
+  --maxw:1240px; --pad:clamp(20px,5vw,48px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.disp{font-family:'Inter Tight','Inter',sans-serif;letter-spacing:-.025em;line-height:1.05}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.eyebrow.line{display:inline-flex;align-items:center;gap:12px}
+.eyebrow.line .ln{width:30px;height:1px;background:var(--line-strong)}
+
+/* ===== TOP BAR ===== */
+.topbar{background:var(--ink);color:#cfcfcf;font-size:.78rem;letter-spacing:.02em}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px}
+.topbar a{color:#cfcfcf;transition:color .2s}
+.topbar a:hover{color:#fff}
+.topbar .tb-right{display:flex;gap:22px;align-items:center}
+.topbar .tb-right span{display:flex;align-items:center;gap:7px}
+.topbar svg{width:13px;height:13px;opacity:.7}
+.topbar .tb-hours{display:flex;align-items:center;gap:9px;color:#9a9a9a}
+.topbar .tb-sep{opacity:.4}
+.topbar .tb-status{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:600}
+.tb-dot{width:7px;height:7px;border-radius:50%;background:#8a8a8a}
+.tb-dot.open{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.55);animation:tbpulse 2.2s infinite}
+.tb-dot.closed{background:transparent;border:1.5px solid #8a8a8a}
+.topbar .tb-login{color:#fff;font-weight:600;display:flex;align-items:center;gap:7px}
+@keyframes tbpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* ===== HEADER / NAV ===== */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-text{font-family:'Inter Tight';font-weight:700;font-size:1.22rem;letter-spacing:-.01em;line-height:1}
+.logo-text .lw{display:inline-block;transform:skewX(-7deg)}
+.logo-text small{display:block;font-family:'Inter';font-weight:500;font-size:.58rem;letter-spacing:.26em;color:var(--grey-2);margin-top:4px}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:.92rem;color:var(--ink-soft);font-weight:500;position:relative;padding:4px 0}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--ink);transition:width .3s ease}
+.nav-links a:hover:after,.nav-links a.active:after{width:100%}
+.nav-right{display:flex;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;font-weight:600;font-size:.9rem;cursor:pointer;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .2s;font-family:inherit}
+.btn svg{width:15px;height:15px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-line:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:#e9e9e9}
+.btn-block{width:100%}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:6px;margin-right:-6px;line-height:0}
+
+/* ===== MOBILE NAV PANEL (per JS injected) ===== */
+.mnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(0,0,0,.35);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .32s ease,opacity .25s ease,visibility .32s ease;z-index:59}
+.mnav.open{max-height:calc(100vh - 74px);overflow-y:auto;opacity:1;visibility:visible}
+.mnav-inner{padding:6px var(--pad) 18px}
+.mnav a{display:block;font-size:1.02rem;font-weight:500;color:var(--ink);padding:16px 2px;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:none}
+.mnav a.mnav-cta{margin-top:14px;background:var(--ink);color:#fff;text-align:center;border-radius:0;border-bottom:none;font-weight:600;padding:15px 2px}
+.mnav a.mnav-tel{display:flex;align-items:center;gap:9px;color:var(--grey);font-weight:600}
+.mnav a.mnav-tel svg{width:15px;height:15px;flex:0 0 auto}
+
+/* ===== FOOTER ===== */
+footer.site{background:#0d0d0d;color:#bdbdbd;padding:72px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid #232323}
+.foot-grid .logo-text{color:#fff}
+.foot-grid .logo-text small{color:#7a7a7a}
+.foot-grid .logo-mark{background:#fff}
+.foot-grid .logo-mark svg path,.foot-grid .logo-mark svg polyline{stroke:#0d0d0d}
+.foot-about{margin-top:18px;font-size:.92rem;max-width:32ch;color:#8f8f8f}
+.foot-grid h5{font-family:'Inter';font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a;margin-bottom:18px}
+.foot-grid a,.foot-grid p{display:block;color:#bdbdbd;font-size:.92rem;margin-bottom:11px;transition:color .25s}
+.foot-grid a:hover{color:#fff}
+.foot-hours{display:flex;flex-direction:column;gap:8px}
+.foot-hours .row{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;color:#bdbdbd}
+.foot-hours .row .d{color:#8a8a8a}
+.foot-hours .row .t{font-variant-numeric:tabular-nums}
+.foot-hours .row.closed .t{color:#6f6f6f}
+.foot-hours .row.today{color:#fff;font-weight:600}
+.foot-hours .row.today .d{color:#fff}
+.foot-hours .row.today .t{color:var(--gold-soft)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;color:#6f6f6f;font-size:.84rem;flex-wrap:wrap;gap:12px}
+.foot-bottom a{color:#6f6f6f}.foot-bottom a:hover{color:#fff}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* Handy: Inhalte sofort sichtbar (keine Einblende-Animation, kein Ruckeln, nie leere Felder) */
+@media(max-width:768px){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  header.site{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
+  .tb-dot.open{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+  header.site{position:relative}
+  .nav-links,.nav-right,.topbar .tb-right span.hide{display:none}
+  .menu-toggle{display:block}
+  .nav{gap:12px}
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .foot-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .foot-grid > div{min-width:0}
+  .foot-hours .row .t{white-space:nowrap}
+  .foot-grid a,.foot-grid p{overflow-wrap:anywhere}
+  .foot-bottom{font-size:.8rem}
+  .foot-bottom span{overflow-wrap:anywhere}
+  /* Topbar overflow-fest: Zeiten dürfen schrumpfen/abschneiden */
+  .topbar .wrap{gap:12px;min-width:0}
+  .topbar .tb-hours{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+  .topbar .tb-right{flex:0 0 auto;gap:16px;min-width:0}
+  .topbar .tb-right a{white-space:nowrap}
+  /* Telefon-Link in der Topbar auf Handy ausblenden — Nummer steht im Menü + Footer */
+  .topbar .tb-right > a:not(.tb-login){display:none}
+}

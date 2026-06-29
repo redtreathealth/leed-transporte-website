@@ -1,0 +1,23 @@
+# --- Lokale Entwicklungs-/Test-Artefakte (NICHT veröffentlichen) ---
+.probe*
+.dom.html
+.wf-*
+*.log
+.claude/
+
+# Build-Werkzeug & Entwurf (nur lokal nötig)
+build-leistungen.js
+leistungen-preview.html
+
+# Ungenutzte, schwere Bildquellen (Seite nutzt die .jpg-Versionen)
+leed-hero.png
+leed-fleet.png
+leed-trucks.png
+vorschau-hero.png
+
+# Aktuell von keiner Seite verwendete Fotos
+schwyz-bergsee.jpg
+schwyz-waegital.jpg
+
+# Portrait-Zuschnitte / Test-Screenshots (Entwurf, ungenutzt)
+p*.png

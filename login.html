@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B2B-Login — Leed-Transporte GmbH</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="leed.css" />
+<style>
+  body{background:var(--mist)}
+  .auth{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+  /* left brand panel */
+  .auth-brand{background:#0b0b0b;color:#fff;position:relative;overflow:hidden;padding:clamp(40px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between}
+  .auth-brand .logo-text{color:#fff}.auth-brand .logo-text small{color:#7a7a7a}
+  .auth-brand .logo{position:relative;z-index:2}
+  .ab-bg{position:absolute;inset:0;z-index:0}
+  .ab-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .ab-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.62) 42%,rgba(8,8,8,.32) 100%),linear-gradient(180deg,rgba(8,8,8,.55) 0%,rgba(8,8,8,.08) 26%,rgba(8,8,8,.15) 52%,rgba(8,8,8,.82) 100%)}
+  .ab-copy{position:relative;z-index:2;max-width:none}
+  .ab-copy .eyebrow{color:#c9a85f;margin-bottom:18px}
+  .ab-copy h1{font-size:clamp(1.85rem,2.7vw,2.9rem);font-weight:600;line-height:1.12}
+  .ab-copy h1 .l2{white-space:nowrap}
+  .ab-copy p{color:#a4a4a4;margin-top:16px;font-size:1.02rem;max-width:34ch}
+  @media(max-width:1080px){.ab-copy h1 .l2{white-space:normal}}
+  .ab-list{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+  .ab-list .li{display:flex;align-items:center;gap:12px;color:#d4d4d4;font-size:.96rem}
+  .ab-list .li svg{width:18px;height:18px;color:#c9a85f;flex-shrink:0}
+
+  /* right form */
+  .auth-form{display:flex;align-items:center;justify-content:center;padding:clamp(32px,5vw,60px)}
+  .auth-card{width:100%;max-width:420px}
+  .auth-card .back{display:inline-flex;align-items:center;gap:8px;color:var(--grey);font-size:.88rem;margin-bottom:34px}
+  .auth-card .back:hover{color:var(--ink)}
+  .auth-card h2{font-size:1.9rem;font-weight:600}
+  .auth-card .lead{color:var(--grey);margin-top:10px;font-size:.98rem}
+  form.lf{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+  .field label{display:block;font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
+  .field input{width:100%;padding:14px 16px;border:1px solid var(--line-strong);background:#fff;font-size:.98rem;font-family:inherit;color:var(--ink);transition:border-color .2s}
+  .field input:focus{outline:none;border-color:var(--ink)}
+  .lf-error{display:none;background:#fbeaea;border:1px solid #e7c9c9;color:#9a2c2c;padding:11px 14px;font-size:.88rem}
+  .lf-error.show{display:block}
+  .lf-row{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--grey)}
+  .lf-row a{color:var(--ink);font-weight:600}
+  .auth-note{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:.86rem;color:var(--grey);line-height:1.6}
+  .auth-note strong{color:var(--ink)}
+  .demo-hint{margin-top:14px;font-size:.8rem;color:var(--grey-2);background:var(--mist);border:1px dashed var(--line-strong);padding:10px 12px}
+
+  @media(max-width:860px){
+    .auth{grid-template-columns:1fr}
+    .auth-brand{display:none}
+    /* iOS zoomt bei Fokus, wenn Schrift <16px -> auf 16px anheben (nur Handy) */
+    .field input{font-size:16px;padding:15px 16px}
+    .auth-card .back{margin-bottom:26px}
+  }
+</style>
+</head>
+<body>
+<div class="auth">
+  <!-- BRAND PANEL -->
+  <div class="auth-brand">
+    <div class="ab-bg"><img src="leed-fleet.jpg" alt="Die Fahrzeugflotte der Leed-Transporte GmbH vor den Schweizer Alpen" /></div>
+    <div class="ab-overlay"></div>
+
+    <a href="index.html" class="logo">
+      <span class="logo-text"><span class="lw">LEED</span><small>TRANSPORTE GMBH</small></span>
+    </a>
+
+    <div class="ab-copy">
+      <span class="eyebrow">Kundenportal</span>
+      <h1>Ihre Offerte.<br><span class="l2">In Sekunden berechnet.</span></h1>
+      <p>Als Geschäftskunde der Leed-Transporte GmbH berechnen Sie Ihren Tourenpreis selbst – mit Ihren persönlich hinterlegten Konditionen.</p>
+    </div>
+
+    <div class="ab-list">
+      <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> Sofortiger CHF-Tourenpreis</div>
+      <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> Ihre individuellen Tarife &amp; Rabatte</div>
+      <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> Transparente Kostenaufstellung</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="auth-form">
+    <div class="auth-card">
+      <a href="index.html" class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück zur Website</a>
+      <h2>Anmelden</h2>
+      <p class="lead">Willkommen im B2B-Kundenportal der Leed-Transporte GmbH.</p>
+
+      <div class="lf-error" id="lfError">E-Mail/Kundennummer oder Passwort ist nicht korrekt.</div>
+
+      <form class="lf" id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="login">E-Mail oder Kundennummer</label>
+          <input type="text" id="login" name="login" placeholder="z. B. kunde@firma.ch" required />
+        </div>
+        <div class="field">
+          <label for="pw">Passwort</label>
+          <input type="password" id="pw" name="pw" placeholder="Ihr Passwort" required />
+        </div>
+        <button type="submit" class="btn btn-dark btn-block">Anmelden
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <div class="demo-hint">Demo-Zugang zum Ausprobieren: Benutzer <strong>demo</strong> · Passwort <strong>demo</strong></div>
+
+      <div class="auth-note">
+        <strong>Noch keinen Zugang?</strong><br>
+        Konten richtet das Leed-Team persönlich ein. Rufen Sie uns an: <a href="tel:+41796183060" style="color:var(--ink);font-weight:600">079 618 30 60</a>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script>
+  // bereits angemeldet? -> direkt ins Portal
+  try { if (sessionStorage.getItem('leedUser')) { /* optional auto-redirect deaktiviert */ } } catch(e){}
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var login = document.getElementById('login').value;
+    var pw = document.getElementById('pw').value;
+    var acc = leedFindAccount(login, pw);
+    var err = document.getElementById('lfError');
+    if(!acc){ err.classList.add('show'); return; }
+    err.classList.remove('show');
+    var session = { id:acc.id, company:acc.company, contact:acc.contact, email:acc.email, rates:leedMergedRates(acc) };
+    try { sessionStorage.setItem('leedUser', JSON.stringify(session)); } catch(e){}
+    window.location.href = 'portal.html';
+  });
+</script>
+</body>
+</html>

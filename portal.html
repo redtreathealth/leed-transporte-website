@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kundenportal — Offerten-Rechner · Leed-Transporte GmbH</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="leed.css" />
+<style>
+  body{background:var(--mist)}
+  /* portal header */
+  .pbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50}
+  .pbar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .pbar .logo-text{color:#fff}.pbar .logo-text small{color:#7a7a7a}
+  .pbar .logo-mark{background:#fff}.pbar .logo-mark svg polyline{stroke:#141414}
+  .pbar .pb-right{display:flex;align-items:center;gap:18px}
+  .pb-user{text-align:right;line-height:1.2}
+  .pb-user .c{font-family:'Inter Tight';font-weight:700;font-size:.96rem}
+  .pb-user .e{font-size:.76rem;color:#9a9a9a}
+  .pb-logout{display:inline-flex;align-items:center;gap:7px;color:#cfcfcf;font-size:.86rem;font-weight:600;border:1px solid #2f2f2f;padding:8px 14px;border-radius:2px;transition:.2s}
+  .pb-logout:hover{color:#fff;border-color:#fff}
+  .pb-logout svg{width:15px;height:15px}
+
+  .phead{padding:clamp(34px,5vw,56px) 0 8px}
+  .phead .eyebrow{margin-bottom:14px}
+  .phead h1{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:600}
+  .phead p{color:var(--grey);margin-top:10px;max-width:60ch}
+  .cond{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .cond .chip{background:#fff;border:1px solid var(--line-strong);font-size:.8rem;padding:7px 12px;color:var(--ink-soft)}
+  .cond .chip strong{font-weight:700}
+
+  .calc{padding:30px 0 90px}
+  .calc-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line)}
+  .panel h3{font-size:1.05rem;font-weight:600;padding:22px 26px;border-bottom:1px solid var(--line)}
+  .form-body{padding:26px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fld{margin-bottom:20px}
+  .fld:last-child{margin-bottom:0}
+  .fld label{display:block;font-size:.84rem;font-weight:600;margin-bottom:8px}
+  .fld .hint{font-weight:400;color:var(--grey-2);font-size:.78rem}
+  .inp{position:relative}
+  .inp input,.inp select{width:100%;padding:13px 15px;border:1px solid var(--line-strong);background:#fff;font-size:1rem;font-family:inherit;color:var(--ink);transition:border-color .2s}
+  .inp input:focus,.inp select:focus{outline:none;border-color:var(--ink)}
+  .inp .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--grey-2);font-size:.86rem;pointer-events:none}
+  .inp input[type=range]{padding:0;accent-color:var(--ink)}
+  .inp-ico svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--grey-2);pointer-events:none}
+  .inp-ico input{padding-left:42px}
+  .dims{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .dims .dl{display:block;font-size:.72rem;font-weight:600;color:var(--grey-2);margin-bottom:6px}
+  .dims-out{margin-top:10px;font-size:.84rem;color:var(--ink-soft);font-weight:500}
+  .dims-out b{font-weight:700}
+  .route-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .route-row .btn{padding:11px 18px}
+  .route-status{font-size:.86rem;color:var(--grey)}
+  .route-status.load{color:var(--grey)}
+  .route-status.ok{color:var(--ink)}
+  .route-status.ok strong{font-weight:700}
+  .route-status.err{color:#9a2c2c}
+  /* toggle (Express-Schalter – klar sichtbar, Schalter rechts) */
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;user-select:none;padding:16px 18px;border:1.5px solid var(--line-strong);background:#fff;transition:border-color .2s,background .2s,box-shadow .2s}
+  .toggle:hover{border-color:var(--ink)}
+  .toggle:has(input:checked){border-color:var(--ink);background:#fafafa;box-shadow:inset 0 0 0 1px var(--ink)}
+  .toggle input{position:absolute;opacity:0;pointer-events:none}
+  .toggle .tl{order:1;font-size:.98rem;font-weight:600;line-height:1.25}
+  .toggle .tl small{display:block;color:var(--grey-2);font-size:.78rem;font-weight:400;margin-top:3px}
+  .toggle .sw{order:2;width:50px;height:28px;border-radius:20px;background:#d2d2cd;border:1px solid #c2c2bc;position:relative;transition:.25s;flex-shrink:0}
+  .toggle .sw:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+  .toggle input:checked + .sw{background:var(--ink);border-color:var(--ink)}
+  .toggle input:checked + .sw:before{transform:translateX(22px)}
+
+  /* summary */
+  .summary{position:sticky;top:90px;background:var(--ink);color:#fff;border:1px solid var(--ink)}
+  .summary .sh{padding:22px 26px;border-bottom:1px solid #2a2a2a;font-size:1.05rem;font-weight:600}
+  .summary .sb{padding:24px 26px}
+  .line{display:flex;justify-content:space-between;gap:14px;font-size:.92rem;color:#c9c9c9;padding:9px 0}
+  .line .v{font-variant-numeric:tabular-nums;color:#fff}
+  .line.muted{color:#8f8f8f}.line.muted .v{color:#bdbdbd}
+  .line.disc .v{color:var(--gold-soft)}
+  .srule{height:1px;background:#2a2a2a;margin:10px 0}
+  .total{display:flex;justify-content:space-between;align-items:flex-end;padding-top:14px}
+  .total .tl{font-size:.86rem;color:#9a9a9a;text-transform:uppercase;letter-spacing:.1em}
+  .total .tv{font-family:'Inter Tight';font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.02em}
+  .summary .cta-area{padding:0 26px 26px}
+  .btn-gold{background:#fff;color:var(--ink);width:100%}
+  .btn-gold:hover{background:#ececec}
+  .note{font-size:.76rem;color:#8a8a8a;margin-top:14px;line-height:1.5}
+  .ok-msg{display:none;margin-top:14px;background:#1c1c1c;border:1px solid var(--gold);color:var(--gold-soft);padding:11px 14px;font-size:.85rem}
+  .ok-msg.show{display:block}
+
+  @media(max-width:900px){
+    .calc-grid{grid-template-columns:1fr}
+    .summary{position:static}
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* ===== HANDY / MOBILE ===== */
+  @media(max-width:600px){
+    /* Kopfzeile: Logo links, Kunde + Abmelden rechts – nichts überlappt */
+    .pbar .wrap{height:auto;min-height:58px;gap:10px;padding-top:9px;padding-bottom:9px}
+    .pbar .pb-right{gap:10px;min-width:0}
+    .pb-user{min-width:0}
+    .pb-user .c{font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+    .pb-user .e{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+    .pb-logout{padding:7px 11px;font-size:.8rem;gap:6px;flex-shrink:0}
+    .pb-logout svg{width:14px;height:14px}
+
+    /* Konditions-Chips sauber umbrechen */
+    .cond{gap:7px;margin-top:16px}
+    .cond .chip{font-size:.74rem;padding:6px 10px}
+
+    /* Rechner: alles volle Breite, ordentliche Abstände */
+    .calc{padding:22px 0 64px}
+    .panel h3,.summary .sh{padding:18px 20px;font-size:1rem}
+    .form-body{padding:20px}
+    .grid2{gap:0}            /* untereinander – fld bringt eigene Abstände */
+    .fld{margin-bottom:18px}
+
+    /* Eingabefelder gut tippbar, Einheit passt innen */
+    .inp input,.inp select{padding:14px 15px;font-size:16px}  /* 16px = kein iOS-Zoom */
+    .inp .unit{font-size:.82rem;right:13px}
+    .inp-ico input{padding-left:42px}
+
+    /* Route-Zeile umbruchsicher */
+    .route-row{gap:12px;margin-bottom:20px}
+    .route-row .btn{width:100%}
+    .route-status{width:100%}
+
+    /* Zusammenfassung: Total darf nicht überlaufen */
+    .summary .sb{padding:20px}
+    .summary .cta-area{padding:0 20px 22px}
+    .line{font-size:.88rem;gap:10px}
+    .total{flex-wrap:wrap;gap:6px;align-items:baseline}
+    .total .tv{font-size:2rem}
+  }
+  @media(max-width:380px){
+    .pb-user .c,.pb-user .e{max-width:33vw}
+    .total .tv{font-size:1.8rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTAL BAR -->
+<div class="pbar">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-text"><span class="lw">LEED</span><small>KUNDENPORTAL</small></span>
+    </a>
+    <div class="pb-right">
+      <div class="pb-user"><div class="c" id="uCompany">—</div><div class="e" id="uEmail"></div></div>
+      <a href="#" class="pb-logout" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEAD -->
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow line"><span class="ln"></span> Offerten-Rechner</span>
+    <h1>Ihren Tourenpreis berechnen</h1>
+    <p>Geben Sie die Eckdaten Ihrer Sendung ein – der Preis wird mit Ihren persönlich hinterlegten Konditionen sofort berechnet.</p>
+    <div class="cond" id="condChips"></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc">
+  <div class="wrap calc-grid">
+    <!-- inputs -->
+    <div class="panel">
+      <h3>Angaben zur Sendung</h3>
+      <div class="form-body">
+        <div class="fld">
+          <label>Abholadresse <span class="hint">(Start / Beladung)</span></label>
+          <div class="inp inp-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+            <input type="text" id="fromAddr" placeholder="Strasse Nr., PLZ Ort" value="Hauptstrasse 38, 5037 Muhen" autocomplete="off" />
+          </div>
+        </div>
+        <div class="fld">
+          <label>Lieferadresse <span class="hint">(Ziel / Abladung)</span></label>
+          <div class="inp inp-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9l9-6 9 6"/></svg>
+            <input type="text" id="toAddr" placeholder="Strasse Nr., PLZ Ort" value="Bahnhofstrasse 1, 8001 Zürich" autocomplete="off" />
+          </div>
+        </div>
+        <div class="route-row">
+          <button type="button" class="btn btn-line" id="routeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-12M5 6h.01M19 18h.01"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+            Distanz berechnen
+          </button>
+          <span class="route-status" id="routeStatus"></span>
+        </div>
+        <div class="grid2">
+          <div class="fld">
+            <label>Distanz <span class="hint">(autom. berechnet · anpassbar)</span></label>
+            <div class="inp"><input type="number" id="km" min="0" step="0.1" value="50.5" /><span class="unit">km</span></div>
+          </div>
+          <div class="fld">
+            <label>Gewicht <span class="hint">(gesamt)</span></label>
+            <div class="inp"><input type="number" id="kg" min="0" step="1" value="300" /><span class="unit">kg</span></div>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Masse des Pakets <span class="hint">(Länge × Breite × Höhe)</span></label>
+          <div class="dims">
+            <div><span class="dl">Länge</span><div class="inp"><input type="number" id="dL" min="0" step="1" value="120" inputmode="numeric" /><span class="unit">cm</span></div></div>
+            <div><span class="dl">Breite</span><div class="inp"><input type="number" id="dB" min="0" step="1" value="80" inputmode="numeric" /><span class="unit">cm</span></div></div>
+            <div><span class="dl">Höhe</span><div class="inp"><input type="number" id="dH" min="0" step="1" value="100" inputmode="numeric" /><span class="unit">cm</span></div></div>
+          </div>
+          <div class="dims-out" id="dimsOut">—</div>
+        </div>
+        <div class="fld">
+          <label>Anzahl Paletten</label>
+          <div class="inp"><input type="number" id="pal" min="0" step="1" value="2" /><span class="unit">Stk.</span></div>
+        </div>
+        <div class="fld">
+          <label>Warenart <span class="hint">(Bruchgut-Zuschlag)</span></label>
+          <div class="inp"><select id="goods">
+            <option value="standard">Standard (kein Aufschlag)</option>
+            <option value="glas">Glas – empfindlich</option>
+            <option value="porzellan">Porzellan – empfindlich</option>
+            <option value="sonstig">Sonstiges Bruchgut</option>
+          </select></div>
+        </div>
+        <div class="fld">
+          <label class="toggle">
+            <input type="checkbox" id="express" />
+            <span class="sw"></span>
+            <span class="tl">Expressfahrt / Direktfahrt<small>Feste Zeitzusage, ohne Umwege</small></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- summary -->
+    <div class="summary">
+      <div class="sh">Ihre Offerte</div>
+      <div class="sb">
+        <div class="line"><span>Grundpauschale</span><span class="v" id="rBase">—</span></div>
+        <div class="line"><span id="lKm">Distanz</span><span class="v" id="rKm">—</span></div>
+        <div class="line"><span id="lKg">Gewicht</span><span class="v" id="rKg">—</span></div>
+        <div class="line"><span id="lM3">Grösse</span><span class="v" id="rM3">—</span></div>
+        <div class="line"><span id="lPal">Paletten</span><span class="v" id="rPal">—</span></div>
+        <div class="line" id="rowFrag"><span id="lFrag">Bruchgut-Zuschlag</span><span class="v" id="rFrag">—</span></div>
+        <div class="srule"></div>
+        <div class="line muted"><span>Zwischensumme</span><span class="v" id="rSub">—</span></div>
+        <div class="line muted" id="rowExpress"><span>Express-Zuschlag</span><span class="v" id="rExp">—</span></div>
+        <div class="line disc" id="rowDisc"><span>Ihr Rabatt</span><span class="v" id="rDisc">—</span></div>
+        <div class="srule"></div>
+        <div class="total"><span class="tl">Tourenpreis</span><span class="tv" id="rTotal">—</span></div>
+        <div class="note" id="minNote"></div>
+      </div>
+      <div class="cta-area">
+        <button class="btn btn-gold" id="reqBtn">Offerte anfordern
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="ok-msg" id="okMsg">Danke! Ihre Anfrage wurde vorbereitet – das Leed-Team meldet sich zur Bestätigung.</div>
+        <div class="note">* Vorläufige Richtpreise auf Basis von Platzhalter-Tarifen. Die definitiven Konditionen werden von Leed-Transporte hinterlegt. Massgebend ist die schriftliche Offerte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="accounts.js"></script>
+<script>
+  // --- Zugang prüfen ---
+  var user = null;
+  try { user = JSON.parse(sessionStorage.getItem('leedUser') || 'null'); } catch(e){}
+  if(!user){
+    // Vorschau-/Demo-Modus über ?demo
+    if(location.search.indexOf('demo') !== -1){
+      var d = LEED_ACCOUNTS.find(function(a){return a.id==='demo';}) || LEED_ACCOUNTS[0];
+      user = { id:d.id, company:d.company, contact:d.contact, email:d.email, rates:leedMergedRates(d) };
+    } else {
+      window.location.href = 'login.html';
+    }
+  }
+
+  if(user){
+    document.getElementById('uCompany').textContent = user.company;
+    document.getElementById('uEmail').textContent = user.email;
+    var R = user.rates;
+
+    // Konditions-Chips
+    document.getElementById('condChips').innerHTML =
+      '<span class="chip">km-Satz <strong>CHF '+R.perKm.toFixed(2)+'</strong></span>' +
+      '<span class="chip">Gewicht <strong>CHF '+R.perKg.toFixed(2)+'/kg</strong></span>' +
+      (R.discountPct>0 ? '<span class="chip">Ihr Rabatt <strong>'+R.discountPct+'%</strong></span>' : '') +
+      '<span class="chip">Mindestpreis <strong>CHF '+R.minPrice.toFixed(0)+'</strong></span>';
+
+    var chf = new Intl.NumberFormat('de-CH',{style:'currency',currency:'CHF'});
+    // passende Grössen-Stufe für ein Volumen (m³) finden
+    function sizeBracket(vol){
+      var t = R.sizeTable || [];
+      for(var i=0;i<t.length;i++){ if(vol <= t[i].maxM3) return t[i]; }
+      return t[t.length-1] || { label:'?', price:0 };
+    }
+    var ids = ['km','kg','dL','dB','dH','pal','goods','express'];
+    ids.forEach(function(id){
+      var el=document.getElementById(id);
+      el.addEventListener('input', calc); el.addEventListener('change', calc);
+    });
+
+    function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)||v<0?0:v; }
+
+    function calc(){
+      var km=num('km'), kg=num('kg'), pal=num('pal');
+      var dL=num('dL'), dB=num('dB'), dH=num('dH');
+      var volM3 = (dL*dB*dH)/1000000;        // cm³ -> m³
+      var sz = sizeBracket(volM3);           // {label, price}
+      var goods=document.getElementById('goods').value;
+      var express=document.getElementById('express').checked;
+
+      var palRate = pal>8 ? R.perPaletteOver8 : (pal>3 ? R.perPaletteOver3 : R.perPalette);
+      var cBase=R.base, cKm=km*R.perKm, cKg=kg*R.perKg, cSize=sz.price, cPal=pal*palRate;
+      var fragRate = goods==='glas'?R.fragileGlas : goods==='porzellan'?R.fragilePorzellan : goods==='sonstig'?R.fragileSonstig : 0;
+      var cFrag = kg*fragRate;
+
+      var sub = cBase + cKm + cKg + cSize + cPal + cFrag;
+
+      // Live-Anzeige der Masse/Grösse
+      document.getElementById('dimsOut').innerHTML = (volM3>0)
+        ? '= ' + volM3.toFixed(2).replace('.',',') + ' m³ · Grösse <b>' + sz.label + '</b> → ' + chf.format(cSize)
+        : 'Masse eingeben, um die Grösse zu bestimmen';
+      var afterExpress = express ? sub*R.expressFactor : sub;
+      var expExtra = afterExpress - sub;
+      var discAmt = afterExpress * (R.discountPct/100);
+      var net = afterExpress - discAmt;
+      var total = Math.max(net, R.minPrice);
+
+      // ausgeben
+      set('rBase',chf.format(cBase));
+      set('rKm',chf.format(cKm)); set('lKm','Distanz · '+km+' km');
+      set('rKg',chf.format(cKg)); set('lKg','Gewicht · '+kg+' kg');
+      set('rM3',chf.format(cSize)); set('lM3','Grösse · '+sz.label+' ('+dL+'×'+dB+'×'+dH+' cm)');
+      set('rPal',chf.format(cPal)); set('lPal','Paletten · '+pal+(pal>0?' (à CHF '+palRate.toFixed(0)+')':''));
+      var fragLabels={glas:'Glas',porzellan:'Porzellan',sonstig:'Bruchgut'};
+      document.getElementById('rowFrag').style.display = fragRate>0 ? 'flex':'none';
+      set('lFrag','Bruchgut-Zuschlag · '+(fragLabels[goods]||'')); set('rFrag','+ '+chf.format(cFrag));
+      set('rSub',chf.format(sub));
+      document.getElementById('rowExpress').style.display = express ? 'flex':'none';
+      set('rExp','+ '+chf.format(expExtra));
+      document.getElementById('rowDisc').style.display = R.discountPct>0 ? 'flex':'none';
+      set('rDisc','− '+chf.format(discAmt));
+      set('rTotal',chf.format(total));
+      document.getElementById('minNote').textContent = (net < R.minPrice) ? ('Mindestpreis von '+chf.format(R.minPrice)+' angewendet.') : '';
+    }
+    function set(id,val){ document.getElementById(id).textContent=val; }
+
+    document.getElementById('reqBtn').addEventListener('click', function(){
+      document.getElementById('okMsg').classList.add('show');
+    });
+
+    // --- Distanz aus Adressen berechnen (OpenStreetMap/Nominatim + OSRM) ---
+    function geocode(q){
+      if(!/schweiz|suisse|svizzera|switzerland/i.test(q)) q = q + ', Schweiz';
+      var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ch&q=' + encodeURIComponent(q);
+      return fetch(url, { headers:{ 'Accept':'application/json' } })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ return (j && j.length) ? { lat:j[0].lat, lon:j[0].lon } : null; });
+    }
+    function computeRoute(){
+      var from = document.getElementById('fromAddr').value.trim();
+      var to   = document.getElementById('toAddr').value.trim();
+      var st   = document.getElementById('routeStatus');
+      var btn  = document.getElementById('routeBtn');
+      if(!from || !to){ st.className='route-status err'; st.textContent='Bitte Abhol- und Lieferadresse eingeben.'; return; }
+      st.className='route-status load'; st.textContent='Route wird berechnet …'; btn.disabled = true;
+      Promise.all([geocode(from), geocode(to)]).then(function(pts){
+        if(!pts[0]) throw new Error('Abholadresse nicht gefunden');
+        if(!pts[1]) throw new Error('Lieferadresse nicht gefunden');
+        var a=pts[0], b=pts[1];
+        var ru='https://router.project-osrm.org/route/v1/driving/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false';
+        return fetch(ru).then(function(r){ return r.json(); });
+      }).then(function(j){
+        if(!j || j.code!=='Ok' || !j.routes || !j.routes.length) throw new Error('Keine Route gefunden');
+        var km = j.routes[0].distance/1000, min = Math.round(j.routes[0].duration/60);
+        document.getElementById('km').value = km.toFixed(1);
+        st.className='route-status ok';
+        st.innerHTML = '✓ ca. <strong>'+km.toFixed(1).replace('.',',')+' km</strong> · ca. '+min+' Min. Fahrzeit';
+        calc();
+      }).catch(function(e){
+        st.className='route-status err';
+        st.textContent = '⚠ '+e.message+' – bitte Adresse prüfen oder km manuell eingeben.';
+      }).then(function(){ btn.disabled = false; });
+    }
+    document.getElementById('routeBtn').addEventListener('click', computeRoute);
+    ['fromAddr','toAddr'].forEach(function(id){
+      document.getElementById(id).addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); computeRoute(); } });
+    });
+
+    calc();
+    if(location.search.indexOf('auto') !== -1){ computeRoute(); }
+  }
+
+  document.getElementById('logout').addEventListener('click', function(e){
+    e.preventDefault();
+    try{ sessionStorage.removeItem('leedUser'); }catch(e){}
+    window.location.href = 'login.html';
+  });
+</script>
+</body>
+</html>

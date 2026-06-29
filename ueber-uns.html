@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Über uns — Leed-Transporte GmbH</title>
+<meta name="description" content="Hinter Leed-Transporte steht ein engagiertes Team unter Geschäftsführer Nikola Petković – mehr als 15 Mitarbeitende, die Ihre Fracht zuverlässig durch die ganze Schweiz bewegen." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="leed.css" />
+<style>
+  .page-hero{padding:clamp(60px,8vw,100px) 0 clamp(40px,5vw,60px)}
+  .page-hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600;max-width:16ch;margin-top:26px}
+  .page-hero p{margin-top:24px;color:var(--grey);font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:62ch}
+
+  /* CEO feature */
+  .ceo{padding:clamp(20px,4vw,40px) 0 clamp(70px,9vw,110px)}
+  .ceo-grid{display:grid;grid-template-columns:0.92fr 1.08fr;gap:clamp(36px,5vw,72px);align-items:center}
+  .ceo-photo{position:relative;border:1px solid var(--line);background:var(--mist);overflow:hidden;aspect-ratio:3/4}
+  .ceo-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.12) contrast(1.02)}
+  .ceo-photo .badge{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;padding:16px 22px}
+  .ceo-photo .badge .n{font-family:'Inter Tight';font-weight:700;font-size:1.18rem;line-height:1.05}
+  .ceo-photo .badge .r{font-size:.78rem;letter-spacing:.04em;color:#b9b9b9;margin-top:3px}
+  .ceo-body .eyebrow{margin-bottom:20px}
+  .ceo-body h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:600;line-height:1.12}
+  .ceo-body p{color:var(--grey);margin-top:18px;font-size:1.05rem}
+  .ceo-quote{margin:30px 0;padding-left:22px;border-left:2px solid var(--ink);font-family:'Inter Tight';font-weight:600;font-size:1.3rem;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
+  .ceo-sign{display:flex;align-items:center;gap:16px;margin-top:26px}
+  .ceo-sign .sig{font-family:'Inter Tight';font-weight:700;font-size:1.05rem}
+  .ceo-sign .sig small{display:block;font-family:'Inter';font-weight:500;color:var(--grey);font-size:.82rem;margin-top:2px}
+
+  /* facts band */
+  .facts-band{background:var(--ink);color:#fff}
+  .facts-band .wrap{padding:clamp(46px,6vw,70px) var(--pad)}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .fb{padding:8px 26px;border-left:1px solid #2a2a2a}
+  .fb:first-child{border-left:none;padding-left:0}
+  .fb .v{font-family:'Inter Tight';font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1}
+  .fb .v .u{color:var(--gold-soft)}
+  .fb .k{color:#9a9a9a;margin-top:10px;font-size:.92rem}
+
+  /* values */
+  .values{padding:clamp(70px,9vw,110px) 0}
+  .val-grid{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .val{padding:38px 32px 44px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .val .no{font-family:'Inter Tight';font-weight:600;font-size:.82rem;color:var(--grey-2)}
+  .val .ico{margin:20px 0 22px;color:var(--ink)}
+  .val .ico svg{width:32px;height:32px;stroke-width:1.4}
+  .val h3{font-size:1.24rem;font-weight:600;margin-bottom:10px}
+  .val p{color:var(--grey);font-size:.96rem}
+
+  /* CTA */
+  .cta{background:var(--ink);color:#fff}
+  .cta .wrap{padding:clamp(60px,8vw,100px) var(--pad)}
+  .cta-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:46px;align-items:center}
+  .cta h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:600;color:#fff}
+  .cta p{color:#a8a8a8;margin-top:14px;font-size:1.05rem;max-width:46ch}
+  .cta-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .btn-ghost-w{background:transparent;color:#fff;border-color:#3a3a3a}
+  .btn-ghost-w:hover{border-color:#fff}
+
+  @media(max-width:980px){
+    .ceo-grid{grid-template-columns:1fr;gap:32px}
+    .ceo-photo{max-width:440px}
+    .facts-grid{grid-template-columns:1fr 1fr;gap:30px 0}
+    .fb{padding:8px 22px}.fb:nth-child(odd){border-left:none;padding-left:0}
+    .val-grid{grid-template-columns:1fr 1fr}
+    .cta-grid{grid-template-columns:1fr;gap:34px}
+  }
+  @media(max-width:560px){
+    .facts-grid{grid-template-columns:1fr 1fr;gap:26px 14px}
+    .fb{padding:6px 0;border-left:none;min-width:0}
+    .fb .v{font-size:clamp(1.7rem,6.5vw,2.2rem)}
+    .fb .k{font-size:.82rem;margin-top:8px;overflow-wrap:anywhere}
+    .val-grid{grid-template-columns:1fr}
+    .val{padding:30px 24px 36px}
+    .cta-actions{align-items:stretch}
+  }
+  @media(max-width:400px){
+    .facts-grid{grid-template-columns:1fr}
+    .facts-grid .fb:nth-child(n+2){border-top:1px solid #2a2a2a;padding-top:24px;margin-top:2px}
+    .fb .k{font-size:.86rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-hours"><span class="tb-status"><span class="tb-dot" id="tbDot"></span><span id="tbStatusTxt">Betriebszeiten</span></span><span class="tb-sep">·</span> Mo–Fr 07:30–20:00 · Sa bis 17:00</span>
+    <div class="tb-right">
+      <a href="tel:+41796183060"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>079 618 30 60</span></a>
+      <a href="login.html" class="tb-login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>B2B-Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-text"><span class="lw">LEED</span><small>TRANSPORTE GMBH</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#leistungen">Leistungen</a>
+      <a href="ueber-uns.html" class="active">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-right">
+      <a href="login.html" class="btn btn-line">Kundenportal</a>
+      <a href="index.html#kontakt" class="btn btn-dark">Offerte anfragen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <button class="menu-toggle" aria-label="Menü"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow line"><span class="ln"></span> Über uns</span>
+    <h1>Menschen, die Ihre Fracht bewegen.</h1>
+    <p>Leed-Transporte ist ein inhabergeführtes Schweizer Transportunternehmen aus Muhen. Was uns ausmacht, sind nicht nur Fahrzeuge und Routen – sondern ein Team, das mitdenkt, anpackt und für jede Sendung Verantwortung übernimmt.</p>
+  </div>
+</section>
+
+<!-- CEO -->
+<section class="ceo">
+  <div class="wrap ceo-grid">
+    <div class="ceo-photo reveal">
+      <img src="nikola-petkovic.jpg" alt="Nikola Petković, Geschäftsführer der Leed-Transporte GmbH" />
+    </div>
+    <div class="ceo-body reveal">
+      <span class="eyebrow line"><span class="ln"></span> Geschäftsführung</span>
+      <h2>Geführt von jemandem, der jede Tour kennt.</h2>
+      <p>Nikola Petković bringt <strong>über 9 Jahre Erfahrung</strong> in der Logistikbranche mit. Geprägt von einem grossen Schweizer Logistikbetrieb, kennt er das Geschäft aus dem Effeff – vor allem den <strong>schnellen, präzisen Güterumschlag</strong> und die Kunst, viele Kunden gleichzeitig zuverlässig und termingerecht zu bedienen.</p>
+      <p>Dieses Können bringt er heute jeden Tag bei Leed-Transporte ein. Als Geschäftsführer führt er ein eingespieltes Team von <strong>mehr als 15 Mitarbeitenden</strong> – Fahrerinnen und Fahrer, Disposition und Administration, die gemeinsam dafür sorgen, dass jede Sendung pünktlich und sicher ankommt.</p>
+      <blockquote class="ceo-quote">„Ein Transport ist erst dann gut, wenn der Kunde sich keine Gedanken machen muss. Genau dafür stehen wir – Tag für Tag.“</blockquote>
+      <div class="ceo-sign">
+        <div class="sig">Nikola Petković<small>Geschäftsführer · 9+ Jahre Logistik-Erfahrung</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts-band">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="fb reveal"><div class="v">9<span class="u">+</span></div><div class="k">Jahre Logistik-Erfahrung (GF)</div></div>
+      <div class="fb reveal"><div class="v">15<span class="u">+</span></div><div class="k">Mitarbeitende im Team</div></div>
+      <div class="fb reveal"><div class="v">26</div><div class="k">Kantone im Liefernetz</div></div>
+      <div class="fb reveal"><div class="v">Muhen</div><div class="k">Standort im Kanton Aargau</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="wrap">
+    <div class="sec-head reveal" style="max-width:680px">
+      <span class="eyebrow line"><span class="ln"></span> Was uns leitet</span>
+      <h2 style="font-size:clamp(1.9rem,3.6vw,3rem);font-weight:600;margin-top:16px;line-height:1.1">Drei Dinge, auf die Sie sich verlassen können.</h2>
+    </div>
+    <div class="val-grid">
+      <div class="val reveal">
+        <div class="no">01</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Zuverlässigkeit</h3>
+        <p>Feste Zeitfenster, klare Avisierung und ein Wort, das gilt. Ihre Fracht kommt an – wie besprochen.</p>
+      </div>
+      <div class="val reveal">
+        <div class="no">02</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <h3>Persönlich</h3>
+        <p>Kein Callcenter, kein Ticketsystem. Sie haben einen festen Ansprechpartner, der Ihre Aufträge kennt.</p>
+      </div>
+      <div class="val reveal">
+        <div class="no">03</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+        <h3>Im Wachstum</h3>
+        <p>Wir investieren in Team und Flotte – und wachsen Schritt für Schritt mit den Anforderungen unserer Kunden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Lernen Sie uns kennen.</h2>
+      <p>Ob Erstauftrag oder langfristige Partnerschaft – wir freuen uns auf Ihre Anfrage und beraten Sie persönlich.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="tel:+41796183060" class="btn btn-white">079 618 30 60
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      </a>
+      <a href="index.html#kontakt" class="btn btn-ghost-w btn-block">Offerte anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo-text"><span class="lw">LEED</span><small>TRANSPORTE GMBH</small></span>
+        </a>
+        <p class="foot-about">Ihr zuverlässiger Partner für Stückgut und Logistik in der ganzen Schweiz. Termintreu, flexibel und stetig wachsend – mit Sitz in Muhen AG.</p>
+      </div>
+      <div>
+        <h5>Leistungen</h5>
+        <a href="index.html#leistungen">Stückguttransport</a>
+        <a href="index.html#leistungen">Teil- &amp; Komplettladungen</a>
+        <a href="index.html#leistungen">Express &amp; Direktfahrten</a>
+        <a href="index.html#leistungen">Lagerung &amp; Umschlag</a>
+      </div>
+      <div>
+        <h5>Kontakt</h5>
+        <p><strong style="color:#fff">Leed-Transporte GmbH</strong></p>
+        <p>Hauptstrasse 38<br>5037 Muhen</p>
+        <a href="tel:+41796183060">079 618 30 60</a>
+        <a href="mailto:info@leed-transporte.ch">info@leed-transporte.ch</a>
+      </div>
+      <div>
+        <h5>Öffnungszeiten</h5>
+        <div class="foot-hours">
+          <div class="row" data-day="1"><span class="d">Montag</span><span class="t">07:30–20:00</span></div>
+          <div class="row" data-day="2"><span class="d">Dienstag</span><span class="t">07:30–20:00</span></div>
+          <div class="row" data-day="3"><span class="d">Mittwoch</span><span class="t">07:30–20:00</span></div>
+          <div class="row" data-day="4"><span class="d">Donnerstag</span><span class="t">07:30–20:00</span></div>
+          <div class="row" data-day="5"><span class="d">Freitag</span><span class="t">07:30–20:00</span></div>
+          <div class="row" data-day="6"><span class="d">Samstag</span><span class="t">07:30–17:00</span></div>
+          <div class="row closed" data-day="0"><span class="d">Sonntag</span><span class="t">Geschlossen</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Leed-Transporte GmbH · Hauptstrasse 38, 5037 Muhen · Alle Rechte vorbehalten</span>
+      <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="leed.js"></script>
+</body>
+</html>
